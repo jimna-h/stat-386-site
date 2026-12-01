@@ -146,6 +146,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span class="menu-text">Project</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="./unmasking-ai-reflection.html"> 
+<span class="menu-text">Book Reflection</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="./about.html"> 
 <span class="menu-text">About</span></a>
   </li>  
@@ -317,7 +321,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="start-a-run-and-see-if-it-worked">4. Start a run and see if it worked</h2>
 <p>Before trusting the schedule, try a manual run. Push the workflow to <code>main</code>, open <strong>Actions &gt; Daily snapshot &gt; Run workflow</strong>, and click the button. Check each step’s log for errors. A successful run should finish with a new “Snapshot” commit when the data changed.</p>
 <p>You can also look at the result. After a week of snapshots, <code>totals.csv</code> can show whether one deck’s estimated value has moved. This chart reads the project’s public CSV files from GitHub when the Quarto page is rendered:</p>
-<div id="cell-fig-deck-value" class="cell" data-execution_count="1">
+<div id="fig-deck-value" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-deck-value-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -333,18 +339,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>ax.<span class="bu">set</span>(ylabel<span class="op">=</span><span class="st">"Deck value (USD)"</span>, title<span class="op">=</span>deck[<span class="st">"deck_name"</span>].iloc[<span class="dv">0</span>])</span>
 <span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>fig.autofmt_xdate()</span>
 <span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display">
-<div id="fig-deck-value" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Line chart showing the TCGplayer value of one deck over time.">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-deck-value-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="tutorial_files/figure-html/fig-deck-value-output-1.png" alt="Line chart showing the TCGplayer value of one deck over time." width="602" height="328" class="figure-img">
 </div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-deck-value-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: One deck’s TCGplayer value across daily snapshots.
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-deck-value-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1
 </figcaption>
 </figure>
-</div>
-</div>
 </div>
 <p>If the workflow can’t push, check both <code>contents: write</code> and the repository’s Actions permissions. If a public repository is inactive for 60 days, GitHub may disable its schedule.</p>
 </section>
