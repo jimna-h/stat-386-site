@@ -1,0 +1,66 @@
+---
+title: "Who Gets Counted by the Model?"
+description: "A reflection on Joy Buolamwini's Unmasking AI and what it means for how I work with data."
+author: "James Bruce"
+date: "2026-11-30"
+---
+
+## Not just a bug
+
+In *Unmasking AI: My Mission to Protect What Is Human in a World of Machines*, Joy Buolamwini tells a story from her time as a grad student at MIT. She was testing face-detection software and it couldn't find her face. When she held a white mask over her face, the software recognized a face right away. She wrote, "The software did not 'see' me"(Introduction).
+
+It would be easy to call that a bug, but Buolamwini's point is that it's a pattern. She calls it the "coded gaze:" the way the priorities and blind spots of the people who build technology end up inside it (Introduction). In chapter 5 she shows that this is an old problem. Camera settings were built with lighter skin in mind for a long time, yet they could easily be built differently when someone cared enough to do it. She points out that *The Oprah Winfrey Show* used cameras designed to show darker skin better.
+
+The biggest idea I took from the book is simple: a model doesn't start with its first prediction, it starts with a long list of human choices, like what to measure, whose data to collect, how to label it, and which mistakes to care about. Those choices can quietly carry old assumptions into something that looks neutral and mathematical.
+
+## Data comes from people, and people have power
+
+In chapter 8, Buolamwini explains how researchers test face systems. They use a benchmark, a standard dataset everyone agrees to measure against. She reviewed the face datasets researchers were using and found that they leaned heavily toward lighter-skinned people, and particularly men. She calls this a "power shadow," meaning the unfairness in society shows up in the data too. One example she gives is a hiring tool at Amazon that learned to filter out résumés that showed a candidate was a woman, only because it was trained on past hiring choices that favored men. Amazon did not use it after the engineers could not un-bias the model. Wehich, as she writes, "The choice to stop is a viable and necessary option" (ch. 8).
+
+Then comes her *Gender Shades* study (ch. 11). The commercial systems she tested looked pretty good on average. But when she broke the results down by skin type and gender, error rates for female-labeled faces with the darkest skin reached 46.8 percent. A single overall score had been hiding that very large disparity.
+
+Chapters 9 and 10 changed how I think about labels. In machine learning, the "ground truth" sounds like a fact someone simply wrote down, but people choose the categories and its also people who assign the labels. Buolamwini found that the Fitzpatrick skin scale, a well-known tool, started out with four categories: three were for lighter skin and the fourth covered simply "everyone else" (ch. 9). When she labeled faces herself, she had to guess gender from the picture and other clues. She admits, "Guessing at a ground truth is already a sign you are on shaky ground" (ch. 10), so she started calling her labels "perceived gender" instead.
+
+This made me look at data cleaning differently. I used to think of collecting, cleaning, and labeling as boring setup before the "real" analysis. Now I think those steps are where a lot of the important decisions get made.
+
+This reminded me of my work at the CES Privacy Center. I finished an analysis where everything made sense to me and I thought my labels were clear. But my supervisor didn't find them obvious, and the stakeholders found them even less so. I had been told to "let the data do the talking," but only I knew what the results and visuals actually meant. Now I'd clearly write down what each label means and test it on someone who hasn't seen the project before I call the work done.
+
+## Who pays when the model is wrong?
+
+The second big idea is that accuracy doesn't tell the whole story. In chapter 16, "Brooklyn Tenants," Buolamwini helps residents of an apartment building who did not want their landlord to put in a face-recognition entry system. The tenants didn't appreciate being treated like a checkbox on a project plan. They had real worries about privacy, surveillance, and whether the system would work fairly for the people who lived there. The question changed from "Can this work?" to "Should it be used here, on these people?"
+
+Chapter 21 then goes deeper. Making a system more accurate can help in some places, like Buolamwini describes work using AI to detect early signs of breast cancer and lung conditions, but a more accurate system can also be a better tool for surveillance. In her words, "Even accurate facial recognition can be used in disturbing ways" (ch. 21). She also describes a skin-cancer AI that matched dermatologists in a study, until researchers noticed that the images used to benchmark it came overwhelmingly from lighter-skinned people. Being included in the data is not the same as being treated fairly in real life.
+
+For data science, I think this means model evaluation can't stop at a score. Before I build or share a model, I want to ask:
+
+- What decision will this feed into?
+- Who gets hurt by a wrong answer, and how badly?
+- Can the affected person(s) question the result or say no?
+- What would we do if the model turns out to be wrong?
+
+If the answers to those are bad, a higher accuracy number may not be the fix.
+
+## What I want to carry forward
+
+Here are three habits I plan to make and keep:
+
+1. **Write down how the data was made.** I'll keep a short log of how I defined variables, recoded categories, or dropped rows, and who or what the data leaves out.
+2. **Look at errors by group.** When the data allows it, I'll check results for different groups and not only the overall number. I'll report the groups, sample sizes, and uncertainty rather than treating a category as a complete description of a person.
+3. **Acknowledge what the analysis can't tell us.** A pattern in the data doesn't tell us why it happened or what to do about it.
+
+I also learned something about communication. Buolamwini didn't only publish numbers, she also made a spoken-word piece called "AI, Ain't I a Woman?" (ch. 13), spoke to a congressional committee (ch. 17), and worked with those tenants in Brooklyn. The poem didn't replace the data, it helped people feel what the numbers meant. Good evidence still has to reach people in order to matter, and I want to practice explaining my work to people who aren't specialists.
+
+## Where I disagree or wanted more
+
+I agree with her main argument that technology isn't neutral. I also liked that she doesn't treat "more diverse data" as a magic fix. But I had two questions.
+
+The first is about when to stop. Besides the "choice to stop" line, she told Congress that she supports a moratorium on government use of facial recognition, using the "precautionary principle" for cases where "mistakes are very costly" (ch. 17). That makes sense to me for policing and similar high-stakes uses. What I wanted was more help with the in-between cases, like the medical examples in chapter 21, where the same tool could help or harm. I could still ask how much risk, how much consent, or how much outside review should make us pause.
+
+The second is about categories. Breaking results down by gender and skin tone showed problems that the overall numbers hid. But those categories are imperfect, and they can make people seem simpler than they are. She is honest about this (chs. 9–10), but I wish the book said more about who should choose the categories and how to report results without treating them as the whole truth about a person.
+
+For me, those worries are a reason to keep asking questions, not a reason to stop measuring. A gap that is hard to measure doesn't mean the gap isn't there, or isn't important, but the categories should be tools for checking a system, not labels that define people.
+
+The book leaves me with a bigger idea of what it means to be good at data science. It's not only about writing code that runs or models that score well. It's also about asking who is missing from the data, who gets hurt when the model is wrong, and whether the work should be done at all.
+
+**Reference:** Buolamwini, Joy. [*Unmasking AI: My Mission to Protect What Is Human in a World of Machines*](https://www.penguinrandomhouse.com/books/670356/unmasking-ai-by-dr-joy-buolamwini/9780593241844/). Random House, 2023. Chapter numbers are given in the text.
+

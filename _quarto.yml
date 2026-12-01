@@ -12,6 +12,8 @@ website:
         text: Tutorial
       - href: holy-grail-dialogue.qmd
         text: Project
+      - href: unmasking-ai-reflection.qmd
+        text: Book Reflection
       - about.qmd
 
 format:
